@@ -333,6 +333,18 @@ html:not(.js) .blk { height: var(--h); }
 .foot__base { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 48px; font-size: var(--step-small); }
 
 /* ---------- breakpoints ---------- */
+/* ---------- snow block ---------- */
+.f-soft { background: var(--soft); }
+.snow__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px clamp(24px, 5vw, 80px); align-items: end; }
+.snow__head p { max-width: 36ch; font-size: var(--step-lead, 1.25rem); }
+.snow__g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: clamp(32px, 5vw, 64px); }
+.snow__c { background: var(--paper); border-top: 6px solid var(--ink); padding: clamp(20px, 3vw, 36px); }
+.snow__c h3 { font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem); letter-spacing: -.03em; margin-bottom: 14px; }
+.snow__c ul, .snow__c ol { padding-left: 1.2em; display: grid; gap: 8px; }
+.snow__act { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 32px; }
+.snow__n { margin-top: 18px; color: var(--muted); font-size: .9375rem; }
+@media (max-width: 900px) { .snow__head, .snow__g { grid-template-columns: minmax(0, 1fr); } }
+
 @media (max-width: 1180px) {
   .nav { gap: 20px; }
   .top { gap: 20px; }
