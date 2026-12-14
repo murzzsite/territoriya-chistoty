@@ -1,7 +1,16 @@
 {
   "site": "https://territoriyachistoty69.ru",
   "updated": "2026-12-14",
-  "awaiting": [],
+  "awaiting": [
+    {
+      "slug": "demontazh-staryh-postroek-na-uchastke",
+      "path": "articles/demontazh-staryh-postroek-na-uchastke.md",
+      "title": "Демонтаж старых построек на участке: как подготовиться",
+      "description": "Как подготовиться к разбору старого дома, сарая или бани на участке: что проверить, как идут работы и от чего зависит цена.",
+      "reading_time": "4 мин чтения",
+      "preview_url": "https://territoriyachistoty69.ru/blog/preview/6800d4a45b8a/demontazh-staryh-postroek-na-uchastke/"
+    }
+  ],
   "scheduled": [
     {
       "slug": "uborka-snega-dlya-snt-i-organizaciy-tver",
