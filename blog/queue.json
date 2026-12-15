@@ -1,6 +1,6 @@
 {
   "site": "https://territoriyachistoty69.ru",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "awaiting": [],
   "scheduled": [
     {
@@ -9,17 +9,18 @@
       "date": "2026-12-29"
     },
     {
-      "slug": "uborka-snega-dlya-snt-i-organizaciy-tver",
-      "title": "Уборка и вывоз снега для СНТ, посёлков и организаций в Твери: разовые работы или на сезон",
-      "date": "2026-12-15"
-    },
-    {
       "slug": "zarosshiy-uchastok-s-chego-nachat",
       "title": "Заросший участок: с чего начать расчистку и в каком порядке всё делать",
       "date": "2026-12-22"
     }
   ],
   "published": [
+    {
+      "slug": "uborka-snega-dlya-snt-i-organizaciy-tver",
+      "title": "Уборка и вывоз снега для СНТ, посёлков и организаций в Твери: разовые работы или на сезон",
+      "url": "https://territoriyachistoty69.ru/blog/uborka-snega-dlya-snt-i-organizaciy-tver/",
+      "date": "2026-12-15"
+    },
     {
       "slug": "spil-derevev-na-uchastke-tver",
       "title": "Спил деревьев на участке в Твери: как это делают, от чего зависит цена и как подготовиться",
