@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 <link rel="stylesheet" href="blog/blog.css">
 <script>document.documentElement.classList.add('js')</script>
 <!-- UIS -->
@@ -395,10 +395,17 @@
       <input type="hidden" name="source" id="f-source" value="">
       <label class="cellf"><span class="sr">Ваше имя</span><input name="name" type="text" autocomplete="name" placeholder="Ваше имя" required></label>
       <label class="cellf"><span class="sr">Телефон</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Телефон" required></label>
+      <div class="form-consent">
+        <input id="lead-consent" type="checkbox" required>
+        <div>
+          <label for="lead-consent">Даю согласие на обработку персональных данных.</label>
+          <a href="consent.html">Текст согласия</a> · <a href="privacy.html">Политика конфиденциальности</a>
+        </div>
+      </div>
       <button class="btn btn--ink" type="submit">Позвоните мне</button>
     </form>
     <p class="form-msg" id="formMsg" role="status"></p>
-    <p class="fine">Перезвоним, уточним задачу и подскажем, как отправить фото или видео. Нажимая кнопку, вы даёте <a href="consent.html">согласие на обработку персональных данных</a> и соглашаетесь с <a href="privacy.html">политикой конфиденциальности</a>.</p>
+    <p class="fine">Перезвоним, уточним задачу и подскажем, как отправить фото или видео.</p>
     <div class="contact__alt">
       <a class="link js-phone" href="tel:+74822479832">+7 (482) 247-98-32</a>
       <a class="link" href="https://t.me/territorychistoty" target="_blank" rel="noopener">Telegram</a>
@@ -468,7 +475,7 @@
 </footer>
 
 
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 <script>(function(){try{var u="https://lead-relay.leestygpt.workers.dev/hit",d=JSON.stringify({s:"territoriya-chistoty",p:location.pathname||"/",r:document.referrer});if(navigator.sendBeacon)navigator.sendBeacon(u,d);else fetch(u,{method:"POST",body:d,keepalive:true,mode:"no-cors"})}catch(e){}})();</script>
 </body>
 </html>

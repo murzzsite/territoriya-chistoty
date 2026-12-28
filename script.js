@@ -410,6 +410,7 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/RDD8TZ75HK'
   $('#f-source').value = sourceStr;
 
   const form = $('#leadForm');
+  const consent = $('#lead-consent');
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const btn = form.querySelector('button[type="submit"]');
@@ -419,6 +420,11 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/RDD8TZ75HK'
     if (payload._gotcha) return;
     if (!payload.name || payload.phone.replace(/\D/g, '').length < 11) {
       formMsg.textContent = 'Укажите имя и телефон полностью, чтобы мы могли перезвонить.';
+      return;
+    }
+    if (consent && !consent.checked) {
+      formMsg.textContent = 'Отметьте согласие на обработку данных, чтобы отправить заявку.';
+      consent.focus();
       return;
     }
     payload.comment = [payload.task, payload.calc].filter(Boolean).join('. ');

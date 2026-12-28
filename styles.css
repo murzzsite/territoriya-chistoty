@@ -303,10 +303,14 @@ html.js .hero [data-r] { transition-delay: calc(var(--d, 0ms) + 650ms); }
 .bar .cellf { background: #2b5a1a; display: flex; transition: background-color .25s; }
 .bar .cellf:hover { background: #36701f; }
 .bar .cellf:focus-within { background: var(--paper); }
-.bar input { width: 100%; border: 0; background: transparent; text-align: center; font-size: var(--step-body); font-weight: 500; padding: 0 16px; outline: none; color: var(--ink); }
-.bar input::placeholder { color: var(--ink); opacity: .8; }
+.bar .cellf input { width: 100%; border: 0; background: transparent; text-align: center; font-size: var(--step-body); font-weight: 500; padding: 0 16px; outline: none; color: var(--ink); }
+.bar .cellf input::placeholder { color: var(--ink); opacity: .8; }
 .bar .btn { height: 100%; min-height: 96px; font-size: var(--step-body); }
 .bar .cellf:focus-within { outline: 3px solid var(--ink); outline-offset: 3px; }
+.form-consent { grid-column: 1 / -1; grid-row: 2; display: flex; align-items: flex-start; gap: 12px; max-width: 62ch; font-size: var(--step-small); line-height: 1.45; }
+.form-consent input { flex: 0 0 auto; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--ink); }
+.form-consent input:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.form-consent a { text-decoration: underline; text-underline-offset: 2px; }
 .fine { font-size: var(--step-small); margin-top: 14px; max-width: 70ch; }
 .fine a { font-weight: 500; }
 .contact__alt { display: flex; flex-wrap: wrap; gap: 10px 32px; margin-top: 28px; font-weight: 500; }
@@ -397,6 +401,7 @@ html:not(.js) .blk { height: var(--h); }
   .q summary { padding: 16px 18px; min-height: 64px; }
   .ans p { padding: 0 18px 20px; }
   .bar { grid-template-columns: 1fr; min-height: 0; }
+  .form-consent { grid-row: auto; margin: 6px 0; }
   .bar .cellf { min-height: 60px; }
   .bar .btn { min-height: 60px; }
   .foot__links { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; }
@@ -433,7 +438,9 @@ html:not(.js) .blk { height: var(--h); }
 .f-orange :focus-visible, .hero :focus-visible, .f-contact :focus-visible { outline-color: var(--mint); }
 .hero__title .ln:nth-child(2) { color: var(--mint); }
 .hero .btn, .f-contact .btn, .f-orange .btn { color: var(--ink); }
-.bar input, .bar input::placeholder { color: #fff; }
+.f-contact .bar .btn--ink { background: var(--mint); color: var(--ink); }
+.f-contact .bar .btn--ink:not(:disabled):hover { background: var(--paper); }
+.bar .cellf input, .bar .cellf input::placeholder { color: #fff; }
 .bar .cellf:focus-within input { color: var(--ink); }
 .bar .cellf:focus-within { outline-color: var(--mint); }
 .blk:nth-child(5n+1), .blk:nth-child(5n) { color: #fff; }
