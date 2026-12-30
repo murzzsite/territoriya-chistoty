@@ -1,5 +1,27 @@
 const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/RDD8TZ75HK';
 
+// Add the label of the published link, never raw visitor parameters.
+function withChecklistSource(lead) {
+  if (typeof URLSearchParams !== 'function') return lead;
+  const params = new URLSearchParams(location.search);
+  const one = key => params.getAll(key).length === 1 ? params.get(key) : '';
+  if (one('utm_campaign') !== 'start27') return lead;
+  const labels = new Map([
+    ["max_1/channel", "MAX · ТВЕРЬ ✓"],
+    ["max_2/channel", "MAX · Тверь Новости"],
+    ["max_3/channel", "MAX · ЗАВИДОВО НЫНЧЕ · Мокшино · Новозавидовский"],
+    ["max_4/channel", "MAX · РЕДКИНО ЛАЙФ"],
+    ["qr/offline", "QR-код"],
+    ["vk/post", "ВКонтакте"],
+    ["partner/referral", "Партнёр"],
+    ["maps/profile", "Карты"],
+    ["message/reply", "Личное сообщение"],
+    ["checklist/referral", "Памятка без метки площадки"]
+  ]);
+  const channel = labels.get(one('utm_source') + '/' + one('utm_medium'));
+  return channel ? { ...lead, 'Метка источника': channel } : lead;
+}
+
 (() => {
   const root = document.documentElement;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -432,7 +454,7 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/RDD8TZ75HK'
     btn.disabled = true;
     btn.textContent = 'Отправляем…';
     try {
-      const resp = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const resp = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(withChecklistSource(payload)) });
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
       btn.textContent = 'Заявка отправлена';
       try { if (window.ym) ym(114387205, 'reachGoal', 'lead'); } catch (_) {}
